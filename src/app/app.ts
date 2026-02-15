@@ -3,14 +3,15 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
   template: `
-    <h1>Hello, {{ title() }}</h1>
-
-    <router-outlet />
+    <div class="app-container">
+      <router-outlet />
+    </div>
   `,
   styles: [],
 })
 export class App {
-  protected readonly title = signal('ai-video-performer');
+  protected readonly title = signal('AI Video Performer');
 }

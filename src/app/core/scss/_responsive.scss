@@ -1,0 +1,87 @@
+/* ========================================
+   LIQUID GLASS — RESPONSIVE MIXINS
+   ======================================== */
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;
+
+// Mixins
+@mixin mobile {
+    @media (max-width: #{$bp-mobile}) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: #{$bp-tablet}) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: #{$bp-tablet + 1}) {
+        @content;
+    }
+}
+
+@mixin wide {
+    @media (min-width: #{$bp-wide}) {
+        @content;
+    }
+}
+
+// Tailwind-like Breakpoints (for _layout.scss compatibility)
+@mixin md {
+    @media (min-width: #{$bp-tablet}) {
+        @content;
+    }
+}
+
+@mixin lg {
+    @media (min-width: #{$bp-desktop}) {
+        @content;
+    }
+}
+
+@mixin xl {
+    @media (min-width: #{$bp-wide}) {
+        @content;
+    }
+}
+
+@mixin max-md {
+    @media (max-width: #{$bp-tablet - 0.02}) {
+        @content;
+    }
+}
+
+@mixin max-sm {
+    @media (max-width: #{$bp-mobile}) {
+        // Using bp-mobile (480px) for max-sm
+        @content;
+    }
+}
+
+// Utility Class Generator
+@mixin generate-hidden-classes {
+    .hidden-mobile {
+        @include mobile {
+            display: none !important;
+        }
+    }
+
+    .hidden-tablet {
+        @include tablet {
+            display: none !important;
+        }
+    }
+
+    .hidden-desktop {
+        @include desktop {
+            display: none !important;
+        }
+    }
+}

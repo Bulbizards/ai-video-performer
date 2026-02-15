@@ -1,0 +1,178 @@
+/* ========================================
+   LIQUID GLASS — CORE LAYER STYLES
+   Based on kube.io refraction technique
+   ======================================== */
+
+/* ========== GLASS CONTAINER ========== */
+.glass-container {
+    position: relative;
+    display: flex;
+    font-weight: 600;
+    color: var(--lg-text);
+    cursor: pointer;
+    background: transparent;
+    border-radius: 2rem;
+    overflow: visible;
+    /* Changed from hidden to allow popups */
+    box-shadow:
+        0 6px 6px var(--lg-shadow),
+        0 0 20px var(--lg-shadow-soft);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.glass-container:hover {
+    box-shadow:
+        0 10px 30px var(--lg-shadow),
+        0 0 40px var(--lg-shadow-soft);
+    transform: translateY(-2px) scale(1.01);
+}
+
+.glass-container:active {
+    transform: translateY(0) scale(1);
+}
+
+/* --- Modifiers --- */
+.glass-container--rounded {
+    border-radius: 2rem;
+}
+
+.glass-container--pill {
+    border-radius: 9999px;
+}
+
+.glass-container--large {
+    min-width: 32rem;
+}
+
+.glass-container--card {
+    cursor: default;
+    flex-direction: column;
+    overflow: visible;
+    /* Cards must show dropdowns */
+}
+
+.glass-container--card:hover {
+    transform: translateY(-4px) scale(1.005);
+}
+
+.glass-container--input,
+.glass-container--select,
+.glass-container--textarea {
+    cursor: text;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    /* Inputs keep hidden for sharp borders */
+    /* "Cut-out" glass look */
+    background: rgba(0, 0, 0, 0.02);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.05),
+        0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.glass-container--input:hover,
+.glass-container--select:hover {
+    transform: none;
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.glass-container--input .glass-overlay,
+.glass-container--select .glass-overlay,
+.glass-container--textarea .glass-overlay {
+    opacity: 0 !important;
+    /* Remove the white overlay layer completely for inputs */
+}
+
+/* Fix Autofill White Background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px rgba(0, 0, 0, 0) inset !important;
+    -webkit-text-fill-color: var(--lg-text) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ========== GLASS LAYERS ========== */
+
+/* Layer 1: SVG Distortion Filter */
+.glass-filter {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    backdrop-filter: blur(10px);
+    border-radius: inherit;
+    /* Added to keep shape with overflow: visible */
+    overflow: hidden;
+    /* Restored to a sensible default blur */
+    filter: url(#lg-dist);
+    isolation: isolate;
+}
+
+/* Layer 2: Tinted Overlay */
+.glass-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    /* Added to keep shape */
+    background: var(--lg-bg-color);
+}
+
+/* Layer 3: Specular Highlight (rim light) */
+.glass-specular {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    overflow: hidden;
+    box-shadow:
+        inset 1px 1px 0 var(--lg-highlight),
+        inset 0 0 5px var(--lg-highlight);
+    pointer-events: none;
+}
+
+/* Layer 4: Content */
+.glass-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 1rem 1.5rem 0.9rem;
+}
+
+.glass-content--column {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.glass-content--inline {
+    padding: 0.25rem 2rem 0.25rem 0.75rem;
+    flex: 1 1 auto;
+    justify-content: space-between;
+}
+
+/* ========== LEGACY .glass-panel compat ========== */
+.glass-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--lg-bg-color);
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow:
+        0 6px 6px var(--lg-shadow),
+        0 0 20px var(--lg-shadow-soft),
+        inset 1px 1px 0 var(--lg-highlight),
+        inset 0 0 5px var(--lg-highlight);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.glass-panel:hover {
+    box-shadow:
+        0 10px 30px var(--lg-shadow),
+        0 0 40px var(--lg-shadow-soft),
+        inset 1px 1px 0 var(--lg-highlight),
+        inset 0 0 8px var(--lg-highlight);
+    transform: translateY(-2px);
+}
